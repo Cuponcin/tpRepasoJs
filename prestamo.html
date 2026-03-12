@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Prestamo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="prestamo.html">Simular Prestamo</a>
+    </nav>
+
+    <div class="contenedor">
+        <h2>Simulador de Credito Hipotecario</h2>
+
+        <div class="formulario-grupo">
+            <label for="monto">Monto Solicitado ($):</label>
+            <input type="number" id="monto" placeholder="Ej: 5000000">
+        </div>
+
+        <div class="formulario-grupo">
+            <label for="tipoVivienda">Tipo de Casa:</label>
+            <select id="tipoVivienda">
+                <option value="departamento">Departamento</option>
+                <option value="casa">Casa</option>
+            </select>
+        </div>
+
+        <div class="formulario-grupo">
+            <label for="habitantes">Cantidad de Habitantes:</label>
+        
+            <select id="habitantes" onfocus="cambiarImagen()" onchange="verificarColorBoton()">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4 o más</option>
+            </select>
+        
+            <img id="img-habitantes" src="" alt="" style="display:none;">
+        </div>
+
+        <div class="formulario-grupo">
+            <label for="cuotas">Cantidad de Cuotas:</label>
+            <select id="cuotas">
+                <option value="36">36</option>
+                <option value="48">48</option>
+                <option value="84">84</option>
+                <option value="96">96</option>
+            </select>
+        </div>
+
+        <div id="area-country" style="display:none; margin-top:10px; border:1px dashed #999; padding:10px;">
+            <label>Es en un Country?</label>
+            <input type="checkbox" id="check-country">
+        </div>
+
+        <button id="btn-calcular" onclick="calcularPrestamo()">Calcular Cuota</button>
+
+        <div id="resultado"></div>
+        <div id="extras"></div>
+    </div>
+
+ 
+    <script src="js.js"></script>
+</body>
+</html>
